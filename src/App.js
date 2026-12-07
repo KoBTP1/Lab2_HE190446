@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Header from "./components/Header";
+import MovieList from "./components/MovieList";
+import MyTickets from "./components/MyTickets";
+import Footer from "./components/Footer";
 
-function App() {
+export default function App() {
+  const [myTickets, setMyTickets] = useState([]);
+
+  const totalTickets = myTickets.reduce(
+    (sum, ticket) => sum + ticket.quantity, 0
+  );
+
+  const totalPrice = myTickets.reduce(
+    (sum, ticket) => sum + ticket.price * ticket.quantity, 0
+  );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Header totalTickets={totalTickets} />
+
+      <MovieList
+        myTickets={myTickets}
+        setMyTickets={setMyTickets}
+      />
+
+      <MyTickets
+        myTickets={myTickets}
+        totalPrice={totalPrice}
+      />
+
+      <Footer/>
+    </>
   );
 }
-
-export default App;
